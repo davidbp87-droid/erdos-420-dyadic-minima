@@ -1,0 +1,6 @@
+exact rational dyadic minima agreement, C=1,2,3, blocks up to 2048: OK
+C=1 last-block argmin n=44444359 h=17 logF=0.001717861688 exact-window recomputation: OK
+C=2 last-block argmin n=40293606 h=306 logF=11.018625487289 exact-window recomputation: OK
+C=3 last-block argmin n=35806560 h=5262 logF=361.457812413225 exact-window recomputation: OK
+negative control (mutated min_logF): detected OK
+ALL CHECKS PASSED
