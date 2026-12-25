@@ -67,6 +67,11 @@ def main():
             assert argmin == int(r["argmin"]), (C, lo, argmin, r)
             assert abs(block[argmin] - float(r["min_logF"])) < 1e-12, (C, lo)
     print("exact rational dyadic minima agreement, C=1,2,3, blocks up to 2048: OK")
+    # n=3 boundary: F=2 exactly for every C (h=1, tau(4!)/tau(3!)=8/4),
+    # so it must not be counted in F<2 (correction 2026-12-25).
+    for C in (1, 2, 3):
+        assert F_exact(C, 3, primes) == 2, C
+    print("exact F_C(3)=2 for C=1,2,3 (not counted in F<2): OK")
     last = {}
     for r in rows:
         last[int(r["C"])] = r

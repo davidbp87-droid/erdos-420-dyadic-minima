@@ -81,7 +81,9 @@ int main(int argc, char **argv) {
                     sum[C][k] += logF;
                     if (logF < mn[C][k]) { mn[C][k] = logF; argmn[C][k] = n; }
                     if (logF > mx[C][k]) { mx[C][k] = logF; argmx[C][k] = n; }
-                    if (logF < log(2.0)) cnt_lt2[C]++;
+                    /* Tolerance: at n=3, F=2 exactly for C=1,2,3, but floating
+                       logF can fall just below log(2); do not count it. */
+                    if (logF < log(2.0) - 1e-9) cnt_lt2[C]++;
                     next_n[C]++;
                 }
             }
